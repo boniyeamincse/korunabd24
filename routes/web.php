@@ -33,10 +33,21 @@ Route::middleware(['auth', 'two-factor'])->group(function () {
 });
 
 // Admin Panel
-Route::middleware(['auth', 'verified', 'two-factor', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
+Route::middleware(['auth', 'verified', 'two-factor', 'role:Super Admin|Admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::resource('roles', RoleController::class)->except(['show']);
     Route::resource('permissions', PermissionController::class)->except(['show']);
     Route::resource('users', AdminUserController::class)->only(['index', 'edit', 'update']);
+    Route::resource('categories', \App\Http\Controllers\Admin\CategoryController::class);
+    Route::get('tags/search', [\App\Http\Controllers\Admin\TagController::class, 'search'])->name('tags.search');
+    Route::resource('tags', \App\Http\Controllers\Admin\TagController::class)->only(['index', 'store', 'update', 'destroy']);
+    Route::resource('news', \App\Http\Controllers\Admin\NewsController::class);
+    
+    // Settings
+    Route::get('settings', [\App\Http\Controllers\Admin\SettingController::class, 'index'])->name('settings.index');
+    Route::put('settings', [\App\Http\Controllers\Admin\SettingController::class, 'update'])->name('settings.update');
+    Route::post('settings/cache', [\App\Http\Controllers\Admin\SettingController::class, 'cache'])->name('settings.cache');
+    Route::post('settings/maintenance', [\App\Http\Controllers\Admin\SettingController::class, 'maintenance'])->name('settings.maintenance');
+    Route::post('settings/robots', [\App\Http\Controllers\Admin\SettingController::class, 'robots'])->name('settings.robots');
 });
 
 require __DIR__.'/auth.php';

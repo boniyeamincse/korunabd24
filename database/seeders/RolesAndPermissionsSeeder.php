@@ -25,20 +25,23 @@ class RolesAndPermissionsSeeder extends Seeder
             Permission::firstOrCreate(['name' => $permission, 'guard_name' => 'web']);
         }
 
-        $adminRole = Role::firstOrCreate(['name' => 'admin', 'guard_name' => 'web']);
+        $superAdminRole = Role::firstOrCreate(['name' => 'Super Admin', 'guard_name' => 'web']);
+        $superAdminRole->syncPermissions(Permission::all());
+
+        $adminRole = Role::firstOrCreate(['name' => 'Admin', 'guard_name' => 'web']);
         $adminRole->syncPermissions(Permission::all());
 
-        $editorRole = Role::firstOrCreate(['name' => 'editor', 'guard_name' => 'web']);
+        $editorRole = Role::firstOrCreate(['name' => 'Editor', 'guard_name' => 'web']);
         $editorRole->syncPermissions([
             'view-articles', 'create-articles', 'edit-articles', 'publish-articles',
             'manage-categories', 'manage-tags', 'view-comments', 'moderate-comments',
         ]);
 
-        $authorRole = Role::firstOrCreate(['name' => 'author', 'guard_name' => 'web']);
+        $authorRole = Role::firstOrCreate(['name' => 'Reporter/Author', 'guard_name' => 'web']);
         $authorRole->syncPermissions(['view-articles', 'create-articles', 'edit-articles']);
 
-        $subscriberRole = Role::firstOrCreate(['name' => 'subscriber', 'guard_name' => 'web']);
-        $subscriberRole->syncPermissions(['view-articles', 'view-comments']);
+        $moderatorRole = Role::firstOrCreate(['name' => 'Moderator', 'guard_name' => 'web']);
+        $moderatorRole->syncPermissions(['view-articles', 'view-comments', 'moderate-comments']);
 
         $this->command->info('Roles and permissions seeded successfully.');
     }
