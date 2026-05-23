@@ -41,6 +41,8 @@ Route::middleware(['auth', 'verified', 'two-factor', 'role:Super Admin|Admin'])-
     Route::get('tags/search', [\App\Http\Controllers\Admin\TagController::class, 'search'])->name('tags.search');
     Route::resource('tags', \App\Http\Controllers\Admin\TagController::class)->only(['index', 'store', 'update', 'destroy']);
     Route::resource('news', \App\Http\Controllers\Admin\NewsController::class);
+    Route::resource('pages', \App\Http\Controllers\Admin\PageController::class)->except(['show']);
+    Route::resource('media', \App\Http\Controllers\Admin\MediaController::class)->only(['index', 'store', 'destroy']);
     
     // Settings
     Route::get('settings', [\App\Http\Controllers\Admin\SettingController::class, 'index'])->name('settings.index');
