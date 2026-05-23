@@ -1,0 +1,30 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::table('users', function (Blueprint $table) {
+            $table->string('avatar')->nullable()->after('name');
+            $table->string('phone')->nullable()->after('email');
+            $table->text('bio')->nullable()->after('phone');
+            $table->string('two_factor_secret')->nullable()->after('password');
+            $table->boolean('two_factor_enabled')->default(false)->after('two_factor_secret');
+            $table->timestamp('two_factor_confirmed_at')->nullable()->after('two_factor_enabled');
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::table('users', function (Blueprint $table) {
+            $table->dropColumn(['avatar', 'phone', 'bio', 'two_factor_secret', 'two_factor_enabled', 'two_factor_confirmed_at']);
+        });
+    }
+};
